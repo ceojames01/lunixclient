@@ -4,9 +4,15 @@
 
 @font-face {
   font-family: "Formula1";
-  src: url("https://db.onlinewebfonts.com/t/06d0fb8eb5251a7dba7660fab5d2f0f9.woff2") format("woff2"),
+  src: local("Formula1"),
+       local("Formula1 Display-Regular"),
+       local("Formula1 Display Bold"),
+       url("/fonts/Formula1.woff2") format("woff2"),
+       url("/fonts/Formula1.woff") format("woff"),
+       url("https://db.onlinewebfonts.com/t/06d0fb8eb5251a7dba7660fab5d2f0f9.woff2") format("woff2"),
        url("https://db.onlinewebfonts.com/t/06d0fb8eb5251a7dba7660fab5d2f0f9.woff") format("woff");
   font-weight: 100 900;
+  font-display: swap;
 }
 
 html {

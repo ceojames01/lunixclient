@@ -70,7 +70,7 @@ const AdminLeaderEditor = ({
                 
                 {/* Text Content front */}
                 <div className="absolute bottom-0 left-0 p-6 w-full transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="font-['Formula1'] font-bold text-xl text-white uppercase tracking-wider mb-1">
+                  <h3 className="font-f1-font font-bold text-xl text-white uppercase tracking-wider mb-1">
                     {formData.name || 'Leader Name'}
                   </h3>
                   <p className="text-zinc-300 font-medium tracking-wide">
@@ -84,7 +84,7 @@ const AdminLeaderEditor = ({
                 <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-6">
                   <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white font-bold">in</div>
                 </div>
-                <h4 className="font-['Formula1'] font-bold text-lg text-white uppercase tracking-wider mb-4">
+                <h4 className="font-f1-font font-bold text-lg text-white uppercase tracking-wider mb-4">
                   {formData.name || 'Leader Name'}
                 </h4>
                 <p className="text-zinc-400 text-sm leading-relaxed line-clamp-4">

@@ -146,7 +146,7 @@ const Navbar = () => {
       {/* Tier 1: Top utility ribbon */}
       {!isMinimal && (
         <div className="hidden md:block bg-f1-black border-b border-f1-border-grey">
-        <div className="font-['Formula1'] tracking-wider max-w-7xl mx-auto px-4 h-10 flex items-center justify-end gap-5 text-[11px] font-light text-white/80 uppercase">
+        <div className="font-f1-font tracking-wider max-w-7xl mx-auto px-4 h-10 flex items-center justify-end gap-5 text-[11px] font-light text-white/80 uppercase">
           {utilityLinks.map((link) => (
             <Link 
               key={link.name} 
@@ -162,7 +162,7 @@ const Navbar = () => {
           {user ? renderUserProfile() : (
             <Link
               to="/login"
-              className="font-['Formula1'] font-light flex items-center justify-center bg-f1-red text-white/90 px-5 py-1.5 rounded-full hover:brightness-110 transition-all normal-case text-[12px]"
+              className="font-f1-font font-light flex items-center justify-center bg-f1-red text-white/90 px-5 py-1.5 rounded-full hover:brightness-110 transition-all normal-case text-[12px]"
             >
               Sign In
             </Link>
@@ -185,7 +185,7 @@ const Navbar = () => {
 
           {!isMinimal && (
             <>
-              <nav className="font-['Formula1'] hidden md:flex flex-1 justify-center gap-8 text-sm font-light uppercase tracking-wide text-white/90 h-full">
+              <nav className="font-f1-font hidden md:flex flex-1 justify-center gap-8 text-sm font-light uppercase tracking-wide text-white/90 h-full">
                 {mainLinks.map((link) => (
                   <a key={link.name} href={link.path} className="relative flex items-center h-full border-b-[3px] border-transparent hover:border-white hover:text-white transition-colors">
                     {link.name}
@@ -195,7 +195,7 @@ const Navbar = () => {
 
               <Link
                 to="/contact"
-                className="font-['Formula1'] hidden md:block text-sm font-light uppercase tracking-wide text-white/90 hover:underline"
+                className="font-f1-font hidden md:block text-sm font-light uppercase tracking-wide text-white/90 hover:underline"
               >
                 Contact HQ
               </Link>
@@ -216,7 +216,7 @@ const Navbar = () => {
         {/* Mobile Menu Dropdown */}
         {isMobileMenuOpen && (
           <div className="md:hidden bg-[#111115] border-t border-zinc-800 absolute w-full h-[calc(100vh-5rem)] overflow-y-auto z-50 shadow-2xl">
-            <nav className="flex flex-col min-h-full font-['Formula1'] text-sm font-light uppercase tracking-wide text-white/90">
+            <nav className="flex flex-col min-h-full font-f1-font text-sm font-light uppercase tracking-wide text-white/90">
               <div 
                 className="bg-[#15151e] px-4 py-4 flex flex-col gap-4"
                 style={{
@@ -278,10 +278,10 @@ const Navbar = () => {
               className="group flex flex-col justify-center hover:opacity-90 transition-opacity"
               title="View Schedule"
             >
-              <span className="font-['Formula1'] text-zinc-400 group-hover:text-zinc-300 font-semibold text-[10px] md:text-xs tracking-wider uppercase transition-colors">
+              <span className="font-f1-font text-zinc-400 group-hover:text-zinc-300 font-semibold text-[10px] md:text-xs tracking-wider uppercase transition-colors">
                 {nextEvent?.eventCode || 'E 1'} | {nextEvent?.dateRange || '15 July'}
               </span>
-              <div className="font-['Formula1'] flex items-center gap-1 font-bold text-sm md:text-base text-white group-hover:text-[#00b87c] transition-colors mt-0.5">
+              <div className="font-f1-font flex items-center gap-1 font-bold text-sm md:text-base text-white group-hover:text-[#00b87c] transition-colors mt-0.5">
                 <span>{nextEvent?.location || 'KUTUS'}</span>
                 <ChevronRight size={16} className="stroke-[3] group-hover:translate-x-0.5 transition-transform" />
               </div>

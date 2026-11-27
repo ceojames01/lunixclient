@@ -40,7 +40,7 @@ const CalendarModal = ({ isOpen, onClose }) => {
 
         {/* Modal Content */}
         <div className="pt-12 pb-8 px-6">
-          <h2 className="text-center text-xl font-bold font-['Formula1'] text-zinc-900 mb-6 border-b border-zinc-200 pb-3 inline-block mx-auto w-full">
+          <h2 className="text-center text-xl font-bold font-f1-font text-zinc-900 mb-6 border-b border-zinc-200 pb-3 inline-block mx-auto w-full">
             Choose your Calendar
           </h2>
 

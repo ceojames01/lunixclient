@@ -37,7 +37,7 @@ const Contact = () => {
           <ArrowLeft size={16} className="mr-2" /> Back to Home
         </Link>
 
-        <h1 className="font-['Formula1'] uppercase text-4xl md:text-5xl font-bold mb-4 tracking-tight">CONTACT US</h1>
+        <h1 className="font-f1-font uppercase text-4xl md:text-5xl font-bold mb-4 tracking-tight">CONTACT US</h1>
         <p className="text-lg text-zinc-600 mb-12 max-w-2xl">
           Get in touch with our team. We're here to help with any questions or concerns.
         </p>
@@ -46,7 +46,7 @@ const Contact = () => {
 
           {/* Left Column - Contact Info */}
           <div>
-            <h2 className="font-['Formula1'] uppercase text-2xl font-bold mb-8">GET IN TOUCH</h2>
+            <h2 className="font-f1-font uppercase text-2xl font-bold mb-8">GET IN TOUCH</h2>
             <div className="space-y-8">
 
               {/* Email Support */}
@@ -55,7 +55,7 @@ const Contact = () => {
                   <Mail size={24} />
                 </div>
                 <div>
-                  <h3 className="font-['Formula1'] uppercase text-lg font-bold mb-1">EMAIL SUPPORT</h3>
+                  <h3 className="font-f1-font uppercase text-lg font-bold mb-1">EMAIL SUPPORT</h3>
                   <p className="text-zinc-600 text-[15px] mb-1">lunixenterpriseslimited@gmail.com</p>
                   <p className="text-zinc-500 text-sm">We typically respond within 24 hours</p>
                 </div>
@@ -67,7 +67,7 @@ const Contact = () => {
                   <Phone size={24} />
                 </div>
                 <div>
-                  <h3 className="font-['Formula1'] uppercase text-lg font-bold mb-1">PHONE SUPPORT</h3>
+                  <h3 className="font-f1-font uppercase text-lg font-bold mb-1">PHONE SUPPORT</h3>
                   <p className="text-zinc-600 text-[15px] mb-1">+254114960030</p>
                   <p className="text-zinc-500 text-sm">Mon-Sat: 8AM-8PM EAT</p>
                 </div>
@@ -79,7 +79,7 @@ const Contact = () => {
                   <MapPin size={24} />
                 </div>
                 <div>
-                  <h3 className="font-['Formula1'] uppercase text-lg font-bold mb-1">OUR LOCATIONS</h3>
+                  <h3 className="font-f1-font uppercase text-lg font-bold mb-1">OUR LOCATIONS</h3>
                   <p className="text-zinc-600 text-[15px] mb-1">Kirinyaga,Kutus</p>
                 </div>
               </div>
@@ -90,7 +90,7 @@ const Contact = () => {
                   <Clock size={24} />
                 </div>
                 <div>
-                  <h3 className="font-['Formula1'] uppercase text-lg font-bold mb-1">BUSINESS HOURS</h3>
+                  <h3 className="font-f1-font uppercase text-lg font-bold mb-1">BUSINESS HOURS</h3>
                   <p className="text-zinc-600 text-[15px] mb-1">Monday - Saturday: 8:00 AM - 8:00 PM</p>
                   <p className="text-zinc-500 text-sm">Sunday: 10:00 AM - 5:00 PM</p>
                 </div>
@@ -102,7 +102,7 @@ const Contact = () => {
           {/* Right Column - Contact Form */}
           <div>
             <div className="bg-white rounded-2xl shadow-sm p-8 md:p-10 border border-zinc-100">
-              <h2 className="font-['Formula1'] uppercase text-2xl font-bold mb-8">SEND US A MESSAGE</h2>
+              <h2 className="font-f1-font uppercase text-2xl font-bold mb-8">SEND US A MESSAGE</h2>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

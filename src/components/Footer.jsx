@@ -60,13 +60,13 @@ const Footer = () => {
       {!hideBanner && (
         <div className="bg-[#000000] pt-12 pb-6 px-4 md:px-8 border-b border-f1-black">
           <div className="bg-f1-red text-white rounded-xl py-12 md:py-20 px-8 md:px-16 flex flex-col items-start max-w-7xl mx-auto">
-            <h2 className="font-['Formula1'] text-4xl md:text-[4rem] font-bold uppercase leading-[0.95] tracking-tight">
+            <h2 className="font-f1-font text-4xl md:text-[4rem] font-bold uppercase leading-[0.95] tracking-tight">
               HELP SHAPE THE LUNIX<br className="hidden md:block" /> WEBSITE
             </h2>
             <p className="mt-6 mb-8 text-[15px] font-medium tracking-wide">
               Take a few minutes to tell us what you think.
             </p>
-            <button className="font-['Formula1'] tracking-wider bg-white text-black font-bold text-[15px] py-2.5 px-8 rounded-full hover:bg-zinc-200 transition-colors">
+            <button className="font-f1-font tracking-wider bg-white text-black font-bold text-[15px] py-2.5 px-8 rounded-full hover:bg-zinc-200 transition-colors">
               Let's go
             </button>
           </div>
@@ -76,7 +76,7 @@ const Footer = () => {
       {/* Block Tier 2: Partners */}
       <div className="bg-[#111115] py-12 px-4 md:px-8 border-b border-f1-border-grey">
         <div className="max-w-7xl mx-auto flex flex-col">
-          <h2 className="font-['Formula1'] font-bold text-2xl md:text-[32px] text-white uppercase tracking-wider">OUR PARTNERS</h2>
+          <h2 className="font-f1-font font-bold text-2xl md:text-[32px] text-white uppercase tracking-wider">OUR PARTNERS</h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 mt-8">
             {partners.map((partner) => {
@@ -110,7 +110,7 @@ const Footer = () => {
           
           {/* Column 1: Contact */}
           <div>
-            <h4 className="font-['Formula1'] text-white font-bold uppercase mb-4 tracking-wider">Lunix Enterprise Limited</h4>
+            <h4 className="font-f1-font text-white font-bold uppercase mb-4 tracking-wider">Lunix Enterprise Limited</h4>
             <ul className="space-y-3">
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4" />
@@ -129,7 +129,7 @@ const Footer = () => {
 
           {/* Column 2: Explore */}
           <div>
-            <h4 className="font-['Formula1'] text-white font-bold uppercase mb-4 tracking-wider">Explore</h4>
+            <h4 className="font-f1-font text-white font-bold uppercase mb-4 tracking-wider">Explore</h4>
             <ul className="space-y-3">
               {exploreLinks.map((link) => (
                 <li key={link.name}>
@@ -143,7 +143,7 @@ const Footer = () => {
 
           {/* Column 3: Company */}
           <div>
-            <h4 className="font-['Formula1'] text-white font-bold uppercase mb-4 tracking-wider">Company</h4>
+            <h4 className="font-f1-font text-white font-bold uppercase mb-4 tracking-wider">Company</h4>
             <ul className="space-y-3">
               {companyLinks.map((link) => (
                 <li key={link.label}>

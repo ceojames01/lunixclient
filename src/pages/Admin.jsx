@@ -476,7 +476,7 @@ const Admin = () => {
                     </div>
                   </div>
                   <div className="p-5 flex flex-col flex-1 bg-white">
-                    <h3 className="font-['Formula1'] font-bold text-zinc-900 tracking-wide truncate">{leader.name}</h3>
+                    <h3 className="font-f1-font font-bold text-zinc-900 tracking-wide truncate">{leader.name}</h3>
                     <p className="text-sm text-zinc-500 mb-4 truncate font-medium">{leader.role}</p>
                     <div className="mt-auto flex justify-between items-center pt-4 border-t border-zinc-200">
                       <button onClick={() => openForm(leader)} className="text-[#3b82f6] hover:text-blue-500 font-bold text-sm flex items-center gap-1.5 transition-colors"><Edit size={16} /> Edit</button>
@@ -544,7 +544,7 @@ const Admin = () => {
                     </div>
 
                     <div className="absolute bottom-0 left-0 p-6 w-full z-10 flex flex-col justify-end transform translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
-                      <h3 className="font-['Formula1'] text-white text-base sm:text-lg font-bold uppercase tracking-wider drop-shadow-md line-clamp-2">
+                      <h3 className="font-f1-font text-white text-base sm:text-lg font-bold uppercase tracking-wider drop-shadow-md line-clamp-2">
                         {article.title}
                       </h3>
                       <p className="text-zinc-300 text-xs tracking-wide mt-2 line-clamp-2 font-medium">
@@ -656,7 +656,7 @@ const Admin = () => {
                     </div>
 
                     <div className="absolute bottom-0 left-0 p-5 w-full flex flex-col justify-end transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500 z-10">
-                      <h3 className="font-['Formula1'] text-white text-lg font-bold uppercase tracking-wider drop-shadow-md leading-tight mb-2 line-clamp-2">
+                      <h3 className="font-f1-font text-white text-lg font-bold uppercase tracking-wider drop-shadow-md leading-tight mb-2 line-clamp-2">
                         {event.title}
                       </h3>
                       <div className="flex flex-col gap-1 text-xs text-zinc-300 font-medium opacity-80 group-hover:opacity-100 transition-opacity">

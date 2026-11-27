@@ -19,7 +19,7 @@ const Betting = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center py-10 px-4 bg-[repeating-linear-gradient(45deg,#f0f0f0,#f0f0f0_40px,#ffffff_40px,#ffffff_80px)]">
       
-      <h1 className="font-['Formula1'] text-[32px] md:text-[40px] font-black text-black mb-8 tracking-wide text-center uppercase">
+      <h1 className="font-f1-font text-[32px] md:text-[40px] font-black text-black mb-8 tracking-wide text-center uppercase">
         Welcome to Lunix Betting!
       </h1>
 
@@ -48,7 +48,7 @@ const Betting = () => {
         </form>
 
         <div className="mt-8 text-center">
-          <Link to="/" className="font-['Formula1'] text-[17px] font-black text-black underline hover:text-f1-red transition-colors">
+          <Link to="/" className="font-f1-font text-[17px] font-black text-black underline hover:text-f1-red transition-colors">
             Go to Home page
           </Link>
         </div>

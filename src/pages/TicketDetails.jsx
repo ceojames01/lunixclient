@@ -77,7 +77,7 @@ const TicketDetails = () => {
 
   if (!displayEvent) {
     return (
-      <div className="min-h-screen bg-[#FDFCF0] text-black font-['Formula1'] tracking-wide">
+      <div className="min-h-screen bg-[#FDFCF0] text-black font-f1-font tracking-wide">
         <Navbar />
         <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
           <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
@@ -92,7 +92,7 @@ const TicketDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FDFCF0] text-black font-['Formula1'] tracking-wide">
+    <div className="min-h-screen bg-[#FDFCF0] text-black font-f1-font tracking-wide">
       <Navbar />
       
       <div className="max-w-6xl mx-auto px-6 py-12">
@@ -135,7 +135,7 @@ const TicketDetails = () => {
             </div>
 
             <div className="border-l-4 border-f1-red pl-3 md:pl-4 mb-6">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-['Formula1'] font-bold uppercase tracking-wider leading-tight">{displayEvent.title || 'Untitled Event'}</h1>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-f1-font font-bold uppercase tracking-wider leading-tight">{displayEvent.title || 'Untitled Event'}</h1>
             </div>
 
             {displayEvent.googleMapsLink ? (

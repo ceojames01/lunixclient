@@ -28,14 +28,14 @@ const Tickets = () => {
   const displayEvents = events;
 
   return (
-    <div className="min-h-screen bg-[#FDFCF0] text-black font-['Formula1'] tracking-wide">
+    <div className="min-h-screen bg-[#FDFCF0] text-black font-f1-font tracking-wide">
       <Navbar />
       <div className="max-w-7xl mx-auto px-6 py-12">
         <button onClick={() => navigate('/')} className="flex items-center gap-2 text-[#0A985D] hover:opacity-80 transition-opacity mb-8 font-sans">
           <ArrowLeft size={20} strokeWidth={1.5} />
           <span className="text-lg font-normal tracking-normal capitalize">Back to home</span>
         </button>
-        <h1 className="text-2xl md:text-4xl font-['Formula1'] font-bold mb-12">Upcoming Events & Tickets</h1>
+        <h1 className="text-2xl md:text-4xl font-f1-font font-bold mb-12">Upcoming Events & Tickets</h1>
         {loading ? (
           <GlobalLoader />
         ) : (

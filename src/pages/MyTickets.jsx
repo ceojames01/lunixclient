@@ -196,7 +196,7 @@ const MyTickets = () => {
             ) : (
               <div className="bg-white rounded-xl p-12 text-center border border-zinc-200 col-span-full shadow-sm">
                 <Ticket className="w-16 h-16 text-zinc-200 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-zinc-800 mb-2 font-['Formula1']">No Tickets Found</h3>
+                <h3 className="text-xl font-bold text-zinc-800 mb-2 font-f1-font">No Tickets Found</h3>
                 <p className="text-zinc-500 font-medium mb-8">You haven't purchased any tickets yet. Discover exciting events and book your spot!</p>
                 <Link to="/" className="inline-block bg-[#0e9f6e] text-white px-8 py-3 rounded font-bold hover:bg-[#0c8a5f] transition-colors uppercase tracking-wide">
                   Browse Events

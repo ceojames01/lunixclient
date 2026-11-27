@@ -58,7 +58,7 @@ const Schedule = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#15151e] flex flex-col font-['Formula1']">
+    <div className="min-h-screen bg-[#15151e] flex flex-col font-f1-font">
       <Navbar />
       
       {/* Hero Banner */}
@@ -78,7 +78,7 @@ const Schedule = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-[#15151e] via-transparent to-black/30"></div>
         <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 pb-8">
           <div className="max-w-6xl mx-auto">
-            <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl text-white font-black uppercase tracking-wider leading-tight max-w-4xl drop-shadow-2xl font-['Formula1'] break-words">
+            <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl text-white font-black uppercase tracking-wider leading-tight max-w-4xl drop-shadow-2xl font-f1-font break-words">
               {schedule.title}
             </h1>
           </div>
@@ -89,7 +89,7 @@ const Schedule = () => {
       <div className="max-w-6xl mx-auto w-full px-4 py-12 md:py-16">
         
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl md:text-5xl text-white font-black uppercase tracking-wider font-['Formula1']">
+          <h2 className="text-2xl md:text-5xl text-white font-black uppercase tracking-wider font-f1-font">
             Schedule
           </h2>
         </div>
@@ -100,7 +100,7 @@ const Schedule = () => {
           <div className="p-6 md:p-8 border-b border-zinc-800/50">
             <button 
               onClick={() => setIsCalendarModalOpen(true)}
-              className="bg-[#e10600] text-white px-5 md:px-10 py-2 md:py-3 rounded-full font-['Formula1'] font-bold text-[11px] md:text-[15px] flex items-center gap-2 md:gap-3 hover:bg-red-700 transition-colors"
+              className="bg-[#e10600] text-white px-5 md:px-10 py-2 md:py-3 rounded-full font-f1-font font-bold text-[11px] md:text-[15px] flex items-center gap-2 md:gap-3 hover:bg-red-700 transition-colors"
             >
               <CalendarPlus size={20} strokeWidth={2.5} /> Add calendar
             </button>
@@ -116,11 +116,11 @@ const Schedule = () => {
               >
                 <div className="flex items-center gap-3 md:gap-6 flex-1">
                   <div className="flex flex-col items-center justify-center min-w-[40px] md:min-w-[50px]">
-                    <span className="text-white font-black text-xl md:text-3xl leading-none font-['Formula1']">{session.date}</span>
+                    <span className="text-white font-black text-xl md:text-3xl leading-none font-f1-font">{session.date}</span>
                     <span className="text-zinc-400 text-[10px] md:text-sm uppercase font-bold mt-1 md:mt-2">{session.month}</span>
                   </div>
                   <div className="h-8 md:h-12 w-[2px] bg-zinc-700"></div>
-                  <h3 className="text-white font-bold text-[15px] leading-tight md:text-2xl uppercase tracking-wide font-['Formula1']">{session.title}</h3>
+                  <h3 className="text-white font-bold text-[15px] leading-tight md:text-2xl uppercase tracking-wide font-f1-font">{session.title}</h3>
                 </div>
                 <Link to="/tickets" className="w-10 h-10 bg-[#B3BFFF] rounded flex items-center justify-center text-black hover:bg-indigo-300 transition-colors">
                   <ExternalLink size={20} strokeWidth={2.5} />
@@ -149,7 +149,7 @@ const Schedule = () => {
 
         {/* Results Section */}
         <div className="mb-12">
-          <h2 className="text-2xl md:text-5xl text-white font-black uppercase tracking-wider mb-8 font-['Formula1']">
+          <h2 className="text-2xl md:text-5xl text-white font-black uppercase tracking-wider mb-8 font-f1-font">
             Results
           </h2>
           {schedule.results && schedule.results.length > 0 ? (
@@ -187,7 +187,7 @@ const Schedule = () => {
 
         {/* Location Section */}
         <div className="mb-12">
-          <h2 className="text-2xl md:text-5xl text-white font-black uppercase tracking-wider mb-8 font-['Formula1']">
+          <h2 className="text-2xl md:text-5xl text-white font-black uppercase tracking-wider mb-8 font-f1-font">
             Location
           </h2>
           {schedule.locationLink || schedule.locationName ? (
@@ -208,7 +208,7 @@ const Schedule = () => {
                 <span className="text-zinc-400 text-sm md:text-base font-medium tracking-wide mb-2">Event Place</span>
                 <div className="flex items-center justify-center md:justify-start gap-2 md:gap-3">
                   <MapPin className="w-6 h-6 md:w-8 md:h-8 text-[#e10600] shrink-0" />
-                  <span className="text-xl sm:text-2xl md:text-5xl text-white font-black uppercase tracking-wider font-['Formula1'] mt-1 md:mt-2 text-center md:text-left leading-tight break-words">
+                  <span className="text-xl sm:text-2xl md:text-5xl text-white font-black uppercase tracking-wider font-f1-font mt-1 md:mt-2 text-center md:text-left leading-tight break-words">
                     {schedule.locationName || 'Location Name'}
                   </span>
                 </div>
@@ -245,7 +245,7 @@ const Schedule = () => {
 
             {/* Modal Body */}
             <div className="p-6 pt-8 text-center">
-              <h2 className="text-2xl font-black font-['Formula1'] uppercase text-black leading-tight mb-4">
+              <h2 className="text-2xl font-black font-f1-font uppercase text-black leading-tight mb-4">
                 Choose Your<br/>Calendar
               </h2>
               <div className="w-full h-px bg-zinc-200 mb-6"></div>

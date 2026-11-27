@@ -318,7 +318,7 @@ const AdminEventEditor = ({
               </div>
 
               <div className="absolute bottom-0 left-0 p-5 w-full">
-                <h3 className="font-['Formula1'] text-white text-lg font-bold uppercase tracking-wider drop-shadow-md leading-tight mb-2">
+                <h3 className="font-f1-font text-white text-lg font-bold uppercase tracking-wider drop-shadow-md leading-tight mb-2">
                   {formData.title || 'Event Title'}
                 </h3>
                 <div className="flex flex-col gap-1 text-xs text-zinc-300 font-medium">
@@ -810,7 +810,7 @@ const AdminEventEditor = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Eye size={16} className="text-[#00b87c]" />
-                <span className="font-['Formula1'] font-bold text-xs uppercase text-white tracking-wider">
+                <span className="font-f1-font font-bold text-xs uppercase text-white tracking-wider">
                   Live Ticket Layout Preview
                 </span>
               </div>

@@ -7,7 +7,7 @@ import api from '../services/api';
 
 
 const SectionHeading = ({ children }) => (
-  <h2 className="font-['Formula1'] font-bold text-2xl md:text-[32px] text-white uppercase tracking-wider">
+  <h2 className="font-f1-font font-bold text-2xl md:text-[32px] text-white uppercase tracking-wider">
     {children}
   </h2>
 );
@@ -100,7 +100,7 @@ const Dashboard = () => {
                     {hero.badgeText}
                   </span>
                 )}
-                <h1 className={`font-['Formula1'] uppercase font-bold text-white leading-[1.1] tracking-wide drop-shadow-lg break-words ${getHeadingSizeClass(hero.headingSize)}`}>
+                <h1 className={`font-f1-font uppercase font-bold text-white leading-[1.1] tracking-wide drop-shadow-lg break-words ${getHeadingSizeClass(hero.headingSize)}`}>
                   {hero.title}
                 </h1>
 
@@ -126,7 +126,7 @@ const Dashboard = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-12 w-full">
               <div className="bg-[#111111] border border-zinc-800 rounded-3xl p-8 min-h-[320px] flex flex-col items-center justify-center text-center">
                 <Fingerprint className="text-f1-red w-10 h-10 mb-6" />
-                <h3 className="font-['Formula1'] text-[#eab308] text-lg font-bold uppercase tracking-widest mb-4">Identity</h3>
+                <h3 className="font-f1-font text-[#eab308] text-lg font-bold uppercase tracking-widest mb-4">Identity</h3>
                 <p className="text-f1-text-muted leading-relaxed text-sm md:text-base">
                   Lunix Enterprises Limited is a dynamic, multi-sector conglomerate
                   committed to delivering innovative and high-quality solutions. We
@@ -136,7 +136,7 @@ const Dashboard = () => {
 
               <div className="bg-[#111111] border border-zinc-800 rounded-3xl p-8 min-h-[320px] flex flex-col items-center justify-center text-center">
                 <Globe className="text-f1-red w-10 h-10 mb-6" />
-                <h3 className="font-['Formula1'] text-[#eab308] text-lg font-bold uppercase tracking-widest mb-4">Global Footprint</h3>
+                <h3 className="font-f1-font text-[#eab308] text-lg font-bold uppercase tracking-widest mb-4">Global Footprint</h3>
                 <p className="text-f1-text-muted leading-relaxed text-sm md:text-base">
                   Operating with a focus on strategic market penetration, we
                   combine modern technology with professional expertise to meet
@@ -160,7 +160,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <TrendingUp className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Capital</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Capital</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   Driving growth through strategic financial planning and tender funding.
                   We manage investment portfolios and capital allocation to ensure large-scale
@@ -173,7 +173,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <Package className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Operations</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Operations</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   The core of our execution engine, specializing in end-to-end
                   procurement and logistics to deliver contracted tenders with administrative
@@ -186,7 +186,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <Cpu className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Technology</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Technology</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   Leveraging modern technology to deliver innovative technical solutions.
                   This division handles specialized equipment supply and digital systems
@@ -199,7 +199,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <Briefcase className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Consulting</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Consulting</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   Providing professional expertise and advisory services. We guide clients
                   through complex tender applications, strategic project planning, and
@@ -212,7 +212,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <CalendarDays className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Events & Services</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Lunix Events & Services</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   Dedicated to comprehensive event management and general service
                   provision. We combine creative planning with reliable execution to
@@ -226,7 +226,7 @@ const Dashboard = () => {
         {/* Section C: Editors Picks */}
         <section>
           <div className="flex justify-between items-end w-full">
-            <h2 className="font-['Formula1'] font-bold text-2xl md:text-[32px] text-white uppercase tracking-wider italic">
+            <h2 className="font-f1-font font-bold text-2xl md:text-[32px] text-white uppercase tracking-wider italic">
               EDITOR'S PICKS
             </h2>
             <a
@@ -297,7 +297,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <HardHat className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Infrastructure & Civil Tenders</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Infrastructure & Civil Tenders</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   End-to-end management of construction contracts and civil engineering tenders, ensuring administrative integrity and high-quality structural delivery.
                 </p>
@@ -308,7 +308,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <Clapperboard className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Premium Entertainment & Show Production</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Premium Entertainment & Show Production</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   Leading the industry in conceptualizing and executing high-energy entertainment shows. Our portfolio extends to professional pageantry (Mr. & Miss) and elite fashion competitions, delivered with a focus on modern technology and creative excellence.
                 </p>
@@ -319,7 +319,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <Code className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Software Architecture & Engineering</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Software Architecture & Engineering</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   Developing and deploying bespoke digital systems and enterprise software solutions designed to enhance operational efficiency and corporate scaling.
                 </p>
@@ -330,7 +330,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <Camera className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Visual Content & Photography</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Visual Content & Photography</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   Delivering high-end commercial photography and professional media production for corporate branding, model portfolios, and media project headers.
                 </p>
@@ -341,7 +341,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <Package className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Logistical Supply Chains</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Logistical Supply Chains</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   Streamlining the procurement and delivery of specialized equipment and high-value resources across multiple sectors including technology and supply.
                 </p>
@@ -352,7 +352,7 @@ const Dashboard = () => {
                 <div className="bg-[#1a1010] p-5 rounded-3xl mb-6 flex items-center justify-center">
                   <UserCog className="text-f1-red w-8 h-8" />
                 </div>
-                <h4 className="font-['Formula1'] text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Welfare & Community Administration</h4>
+                <h4 className="font-f1-font text-[#eab308] text-sm font-bold uppercase tracking-widest mb-4">Welfare & Community Administration</h4>
                 <p className="text-f1-text-muted text-sm leading-relaxed">
                   Professional management of community welfare group logistics and contribution sorting, maintaining high levels of transparency and administrative integrity.
                 </p>
@@ -364,7 +364,7 @@ const Dashboard = () => {
         {/* Section E: Leadership */}
         {showExecutiveBoard && (
           <section id="leadership">
-          <h2 className="font-['Formula1'] font-bold text-2xl md:text-[32px] text-white uppercase tracking-widest mb-8">
+          <h2 className="font-f1-font font-bold text-2xl md:text-[32px] text-white uppercase tracking-widest mb-8">
             EXECUTIVE BOARD
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
@@ -382,8 +382,8 @@ const Dashboard = () => {
                     </div>
                   )}
                 </div>
-                <h3 className="font-['Formula1'] text-[#eab308] text-base font-bold uppercase tracking-wider">{leader.name}</h3>
-                <p className="font-['Formula1'] text-f1-red text-xs font-bold uppercase mt-1.5 mb-3">{leader.role}</p>
+                <h3 className="font-f1-font text-[#eab308] text-base font-bold uppercase tracking-wider">{leader.name}</h3>
+                <p className="font-f1-font text-f1-red text-xs font-bold uppercase mt-1.5 mb-3">{leader.role}</p>
                 <p className="text-zinc-400 text-xs leading-relaxed px-2 flex-grow">{leader.bio}</p>
                 
                 <a
@@ -411,7 +411,7 @@ const Dashboard = () => {
             to="/betting"
             className="bg-[#c8cbf5] text-[#0f111a] rounded-lg py-5 px-6 flex justify-between items-center cursor-pointer hover:bg-[#b7bdf3] transition-colors duration-200"
           >
-            <span className="font-['Formula1'] font-light uppercase tracking-wider text-[15px] opacity-90">
+            <span className="font-f1-font font-light uppercase tracking-wider text-[15px] opacity-90">
               Lunix Betting
             </span>
             <ExternalLink className="w-6 h-6 stroke-[2]" />
@@ -420,7 +420,7 @@ const Dashboard = () => {
             to="/tickets"
             className="bg-[#c8cbf5] text-[#0f111a] rounded-lg py-5 px-6 flex justify-between items-center cursor-pointer hover:bg-[#b7bdf3] transition-colors duration-200"
           >
-            <span className="font-['Formula1'] font-light uppercase tracking-wider text-[15px] opacity-90">
+            <span className="font-f1-font font-light uppercase tracking-wider text-[15px] opacity-90">
               Lunix Tickets
             </span>
             <ExternalLink className="w-6 h-6 stroke-[2]" />

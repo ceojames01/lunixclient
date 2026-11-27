@@ -91,7 +91,7 @@ const Login = () => {
 
         {/* Form Container */}
         <div className="p-6 md:p-14 bg-[#f9f9f9]">
-          <h1 className="font-['Formula1'] text-[26px] md:text-[28px] font-bold uppercase text-[#333] mb-6 tracking-wide">
+          <h1 className="font-f1-font text-[26px] md:text-[28px] font-bold uppercase text-[#333] mb-6 tracking-wide">
             {activeTab === 'signin' ? 'SIGN IN' : 'REGISTER'}
           </h1>
           

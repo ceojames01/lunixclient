@@ -72,7 +72,7 @@ const AdminEditorialEditor = ({
             </div>
             
             <div className="p-6 flex flex-col flex-1 bg-[#15151e]">
-              <h3 className="font-['Formula1'] font-bold text-white text-lg leading-snug mb-3 line-clamp-2">
+              <h3 className="font-f1-font font-bold text-white text-lg leading-snug mb-3 line-clamp-2">
                 {formData.title || 'Editorial Title Preview'}
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed mb-6 line-clamp-3 font-medium">

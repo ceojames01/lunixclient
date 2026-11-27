@@ -102,7 +102,7 @@ const AdminScheduleEditor = ({
             
             {/* Content */}
             <div className="relative p-6 md:p-10 w-full z-10 text-center">
-              <h1 className={`font-['Formula1'] uppercase font-bold text-white leading-[1.1] tracking-wide drop-shadow-lg ${getHeadingSizeClass(formData.headingSize)}`}>
+              <h1 className={`font-f1-font uppercase font-bold text-white leading-[1.1] tracking-wide drop-shadow-lg ${getHeadingSizeClass(formData.headingSize)}`}>
                 {formData.title || 'SCHEDULE TITLE'}
               </h1>
             </div>

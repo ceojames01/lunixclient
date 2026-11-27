@@ -399,7 +399,7 @@ const ScannerDashboard = () => {
                                   {result.data.event?.eventType || 'Official Event'}
                                 </span>
                               </div>
-                              <h4 className="font-['Formula1'] font-bold text-white text-base leading-tight truncate">
+                              <h4 className="font-f1-font font-bold text-white text-base leading-tight truncate">
                                 {result.data.event?.title || 'Unknown Event'}
                               </h4>
                               

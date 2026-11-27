@@ -57,7 +57,7 @@ const Booking = () => {
 
   if (!displayEvent) {
     return (
-      <div className="min-h-screen bg-white text-black flex flex-col font-['Formula1']">
+      <div className="min-h-screen bg-white text-black flex flex-col font-f1-font">
         <Navbar />
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
           <h1 className="text-2xl font-bold mb-4">Event Not Found</h1>
@@ -76,7 +76,7 @@ const Booking = () => {
   }, 0) : 0;
 
   return (
-    <div className="min-h-screen bg-white text-black font-['Formula1'] tracking-wide">
+    <div className="min-h-screen bg-white text-black font-f1-font tracking-wide">
       <Navbar />
       
       <div className="max-w-5xl mx-auto px-6 py-12">
