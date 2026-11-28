@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Printer, Download, FileText, ChevronLeft, ChevronRight, Scissors, Sparkles, CheckCircle2, AlertCircle, Calendar, ChevronDown, Ticket, Layers } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { jsPDF } from 'jspdf';
@@ -55,11 +56,37 @@ const A4PrintModal = ({ orders = [], events = [], initialEventId = '', onClose }
   const [currentPage, setCurrentPage] = useState(1);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [pdfProgress, setPdfProgress] = useState(0);
+  const [isPreparingPrint, setIsPreparingPrint] = useState(false);
+  const [printProgress, setPrintProgress] = useState(0);
+  const [printPageUrls, setPrintPageUrls] = useState([]);
   const [includeCutLines, setIncludeCutLines] = useState(true);
   const [exportScope, setExportScope] = useState('all'); // 'all' | 'current'
   const [templateLoaded, setTemplateLoaded] = useState(false);
 
   const templateImgRef = useRef(null);
+  const printUrlsRef = useRef([]);
+  const printContainerRef = useRef(null);
+
+  const revokePrintUrls = (urls = printUrlsRef.current) => {
+    urls.forEach((url) => {
+      try {
+        URL.revokeObjectURL(url);
+      } catch (_) {}
+    });
+    printUrlsRef.current = [];
+  };
+
+  useEffect(() => {
+    const handleAfterPrint = () => {
+      revokePrintUrls();
+      setPrintPageUrls([]);
+    };
+    window.addEventListener('afterprint', handleAfterPrint);
+    return () => {
+      window.removeEventListener('afterprint', handleAfterPrint);
+      revokePrintUrls();
+    };
+  }, []);
 
   // Preload template image safely from data-URL
   useEffect(() => {
@@ -161,9 +188,115 @@ const A4PrintModal = ({ orders = [], events = [], initialEventId = '', onClose }
   const safeCurrentPage = Math.min(currentPage, totalPages || 1);
   const currentTickets = pages[safeCurrentPage - 1] || [];
 
-  // Direct native browser print dialog
-  const handlePrint = () => {
-    window.print();
+  const getTargetPages = () => {
+    if (exportScope === 'current') {
+      return [pages[safeCurrentPage - 1]].filter(Boolean);
+    }
+    if (exportScope.startsWith('batch_')) {
+      const bIdx = parseInt(exportScope.split('_')[1], 10);
+      return pages.slice(bIdx * MAX_PAGES_PER_PDF, (bIdx + 1) * MAX_PAGES_PER_PDF);
+    }
+    return pages;
+  };
+
+  const ensureDefaultBgImg = async () => {
+    let bgImg = templateImgRef.current;
+    if (!bgImg || !bgImg.complete || bgImg.naturalWidth === 0) {
+      bgImg = await loadTemplateImage();
+      if (bgImg) templateImgRef.current = bgImg;
+    }
+    return bgImg;
+  };
+
+  // Render flat A4 page images into a lightweight print portal so browser Print Preview opens rapidly
+  const handlePrint = async () => {
+    if (activeOrders.length === 0) {
+      toast.error('No tickets available to print');
+      return;
+    }
+
+    const targetPages = getTargetPages();
+    if (targetPages.length === 0) {
+      toast.error('No pages selected to print');
+      return;
+    }
+
+    try {
+      setIsPreparingPrint(true);
+      setPrintProgress(0);
+      revokePrintUrls();
+
+      if (document.fonts?.ready) {
+        await document.fonts.ready.catch(() => {});
+      }
+      const bgImg = await ensureDefaultBgImg();
+      const totalTargetPages = targetPages.length;
+      const startPageOffset = exportScope === 'current'
+        ? safeCurrentPage - 1
+        : exportScope.startsWith('batch_')
+          ? parseInt(exportScope.split('_')[1], 10) * MAX_PAGES_PER_PDF
+          : 0;
+
+      const generatedUrls = [];
+      for (let pIdx = 0; pIdx < totalTargetPages; pIdx++) {
+        const pageTickets = targetPages[pIdx];
+        if (!pageTickets || pageTickets.length === 0) continue;
+
+        const a4Canvas = await renderA4PageCanvas(
+          pageTickets,
+          startPageOffset + pIdx,
+          totalPages,
+          bgImg,
+          includeCutLines
+        );
+
+        const blob = await new Promise((resolve) => a4Canvas.toBlob(resolve, 'image/jpeg', 0.9));
+        a4Canvas.width = 0;
+        a4Canvas.height = 0;
+
+        if (blob) {
+          generatedUrls.push(URL.createObjectURL(blob));
+        }
+        setPrintProgress(Math.round(((pIdx + 1) / totalTargetPages) * 100));
+
+        if (pIdx % 3 === 2) {
+          await new Promise((r) => setTimeout(r, 0));
+        }
+      }
+
+      if (generatedUrls.length === 0) {
+        toast.error('Failed to prepare pages for printing');
+        return;
+      }
+
+      printUrlsRef.current = generatedUrls;
+      setPrintPageUrls(generatedUrls);
+
+      // Wait for portal mount and image decode before triggering browser print dialog
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const imgs = Array.from(printContainerRef.current?.querySelectorAll('img') || []);
+      await Promise.all(
+        imgs.map((img) => {
+          if (img.complete && img.naturalWidth > 0) {
+            return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+          }
+          return new Promise((resolve) => {
+            img.onload = () => resolve();
+            img.onerror = () => resolve();
+          });
+        })
+      );
+
+      window.print();
+    } catch (err) {
+      console.error('Print preparation error:', err);
+      toast.error('Could not prepare print preview. Try Download PDF instead.');
+      revokePrintUrls();
+      setPrintPageUrls([]);
+    } finally {
+      setIsPreparingPrint(false);
+      setPrintProgress(0);
+    }
   };
 
   // Render a single ticket on an offscreen canvas (1650 x 600 px)
@@ -411,20 +544,8 @@ const A4PrintModal = ({ orders = [], events = [], initialEventId = '', onClose }
       setPdfProgress(0);
 
       // Ensure template image is ready
-      let bgImg = templateImgRef.current;
-      if (!bgImg || !bgImg.complete || bgImg.naturalWidth === 0) {
-        bgImg = await loadTemplateImage();
-      }
-
-      let targetPages = [];
-      if (exportScope === 'current') {
-        targetPages = [pages[safeCurrentPage - 1]].filter(Boolean);
-      } else if (exportScope.startsWith('batch_')) {
-        const bIdx = parseInt(exportScope.split('_')[1], 10);
-        targetPages = pages.slice(bIdx * MAX_PAGES_PER_PDF, (bIdx + 1) * MAX_PAGES_PER_PDF);
-      } else {
-        targetPages = pages;
-      }
+      const bgImg = await ensureDefaultBgImg();
+      const targetPages = getTargetPages();
 
       const totalTargetPages = targetPages.length;
       if (totalTargetPages === 0) {
@@ -716,17 +837,17 @@ const A4PrintModal = ({ orders = [], events = [], initialEventId = '', onClose }
               <button
                 type="button"
                 onClick={handlePrint}
-                disabled={isGeneratingPdf || totalTickets === 0}
+                disabled={isGeneratingPdf || isPreparingPrint || totalTickets === 0}
                 className="flex items-center gap-2 px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs sm:text-sm rounded-xl border border-zinc-700 transition-all shadow disabled:opacity-50"
               >
                 <Printer className="w-4 h-4 text-[#00b87c]" />
-                Print (Browser)
+                {isPreparingPrint ? `Preparing Print (${printProgress}%)...` : 'Print (Browser)'}
               </button>
 
               <button
                 type="button"
                 onClick={handleDownloadPdf}
-                disabled={isGeneratingPdf || totalTickets === 0}
+                disabled={isGeneratingPdf || isPreparingPrint || totalTickets === 0}
                 className="flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-emerald-900/30 transition-all disabled:opacity-50"
               >
                 <Download className="w-4 h-4" />
@@ -800,79 +921,66 @@ const A4PrintModal = ({ orders = [], events = [], initialEventId = '', onClose }
         </div>
       </div>
 
-      {/* ================= COMPLETE PRINT DOM (For Browser Ctrl+P / Window.print()) ================= */}
-      <div id="a4-print-container" className="hidden print:block fixed inset-0 bg-white z-[999999]">
-        <style dangerouslySetInnerHTML={{ __html: `
-          @media print {
-            @page {
-              size: A4 portrait;
-              margin: 5mm;
+      {/* ================= ON-DEMAND PRINT PORTAL (Mounted only when printing) ================= */}
+      {printPageUrls.length > 0 && createPortal(
+        <div
+          id="a4-print-container"
+          ref={printContainerRef}
+          className="hidden print:block bg-white"
+        >
+          <style dangerouslySetInnerHTML={{ __html: `
+            @media print {
+              @page {
+                size: A4 portrait;
+                margin: 0;
+              }
+              html, body {
+                background: white !important;
+                color: black !important;
+                margin: 0 !important;
+                padding: 0 !important;
+              }
+              #root,
+              .no-print {
+                display: none !important;
+              }
+              #a4-print-container {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+              }
+              .a4-page-sheet {
+                width: 210mm !important;
+                height: 297mm !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+                background: white !important;
+                overflow: hidden !important;
+              }
+              .a4-page-sheet:last-child {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+              }
             }
-            body {
-              background: white !important;
-              color: black !important;
-              margin: 0 !important;
-              padding: 0 !important;
-            }
-            .no-print {
-              display: none !important;
-            }
-            .a4-page-sheet {
-              width: 200mm !important;
-              height: 287mm !important;
-              page-break-after: always !important;
-              break-after: page !important;
-              margin: 0 auto !important;
-              padding: 2mm !important;
-              box-sizing: border-box !important;
-              display: flex !important;
-              flex-direction: column !important;
-              justify-content: space-between !important;
-              background: white !important;
-            }
-            .a4-page-sheet:last-child {
-              page-break-after: avoid !important;
-              break-after: avoid !important;
-            }
-          }
-        `}} />
+          `}} />
 
-        {pages.map((pageOrders, pIdx) => (
-          <div 
-            key={`print-sheet-${pIdx}`} 
-            className="a4-page-sheet"
-          >
-            {pageOrders.map((order, tIdx) => (
-              <div 
-                key={order._id || tIdx} 
-                style={{ 
-                  flex: '1', 
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  justifyContent: 'center',
-                  padding: '2mm 0',
-                  position: 'relative'
-                }}
-              >
-                <TicketPass order={{ ...order, event: resolveOrderEvent(order, eventsMap) }} className="w-full" />
-                {includeCutLines && tIdx < pageOrders.length - 1 && (
-                  <div style={{
-                    width: '100%',
-                    borderTop: '1px dashed #888888',
-                    marginTop: '2mm',
-                    marginBottom: '1mm',
-                    display: 'flex',
-                    justifyContent: 'space-between'
-                  }}>
-                    <span style={{ fontSize: '8px', color: '#888', fontFamily: 'monospace' }}>✂ CUT HERE</span>
-                    <span style={{ fontSize: '8px', color: '#888', fontFamily: 'monospace' }}>✂ CUT HERE</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
+          {printPageUrls.map((pageUrl, pIdx) => (
+            <div key={`print-sheet-${pIdx}`} className="a4-page-sheet">
+              <img
+                src={pageUrl}
+                alt={`A4 Ticket Sheet Page ${pIdx + 1}`}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+              />
+            </div>
+          ))}
+        </div>,
+        document.body
+      )}
     </>
   );
 };
