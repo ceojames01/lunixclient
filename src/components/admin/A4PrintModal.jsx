@@ -5,6 +5,12 @@ import { jsPDF } from 'jspdf';
 import QRCode from 'qrcode';
 import TicketPass from '../ticket/TicketPass';
 import { TICKET_TEMPLATE_DATA_URI } from '../../assets/ticketTemplate';
+import {
+  resolveOrderEvent,
+  getTicketTemplateSource,
+  isPsdFileUrl,
+  rasterizePsdUrlToDataUrl,
+} from '../../utils/ticketTemplateResolver';
 
 const TICKETS_PER_PAGE = 4;
 
@@ -19,20 +25,28 @@ const loadTemplateImage = async () => {
 };
 
 const templateCache = new Map();
-const getOrderTemplateImage = async (order, defaultBgImg) => {
-  const url = order.event?.ticketTemplateUrl || order.event?.psdUrl;
-  if (!url) return defaultBgImg;
-  if (templateCache.has(url)) return templateCache.get(url);
-  
+const getOrderTemplateImage = async (order, defaultBgImg, eventsMap) => {
+  const resolvedEvent = resolveOrderEvent(order, eventsMap);
+  const rawUrl = getTicketTemplateSource(resolvedEvent, '');
+  if (!rawUrl) return defaultBgImg;
+  if (templateCache.has(rawUrl)) return templateCache.get(rawUrl);
+
+  let imageSrc = rawUrl;
+  if (isPsdFileUrl(rawUrl)) {
+    const rasterized = await rasterizePsdUrlToDataUrl(rawUrl);
+    if (!rasterized) return defaultBgImg;
+    imageSrc = rasterized;
+  }
+
   return new Promise((resolve) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
-      templateCache.set(url, img);
+      templateCache.set(rawUrl, img);
       resolve(img);
     };
     img.onerror = () => resolve(defaultBgImg);
-    img.src = url;
+    img.src = imageSrc;
   });
 };
 
@@ -101,6 +115,14 @@ const A4PrintModal = ({ orders = [], events = [], initialEventId = '', onClose }
     return Array.from(map.values());
   }, [events, orders]);
 
+  const eventsMap = useMemo(() => {
+    const map = new Map();
+    availableEvents.forEach((ev) => {
+      if (ev?._id) map.set(ev._id, ev);
+    });
+    return map;
+  }, [availableEvents]);
+
   // Compute ticket counts per event
   const eventTicketCounts = useMemo(() => {
     const counts = {};
@@ -152,7 +174,7 @@ const A4PrintModal = ({ orders = [], events = [], initialEventId = '', onClose }
     const ctx = canvas.getContext('2d');
 
     // 1. Draw PSD Background Template (event custom layout or default)
-    const activeBg = await getOrderTemplateImage(order, bgImg);
+    const activeBg = await getOrderTemplateImage(order, bgImg, eventsMap);
     if (activeBg && activeBg.complete && activeBg.naturalWidth !== 0) {
       try {
         ctx.drawImage(activeBg, 0, 0, 1650, 600);
@@ -750,7 +772,7 @@ const A4PrintModal = ({ orders = [], events = [], initialEventId = '', onClose }
               <div className="flex-1 flex flex-col justify-between gap-2.5">
                 {currentTickets.map((order, idx) => (
                   <div key={order._id || idx} className="relative flex-1 flex flex-col justify-center">
-                    <TicketPass order={order} className="w-full shadow-md" />
+                    <TicketPass order={{ ...order, event: resolveOrderEvent(order, eventsMap) }} className="w-full shadow-md" />
                     {includeCutLines && idx < currentTickets.length - 1 && (
                       <div className="w-full flex items-center justify-between my-1 border-t border-dashed border-zinc-400">
                         <span className="text-[8px] text-zinc-400 font-mono -mt-2 bg-white px-1">✂ CUT HERE</span>
@@ -832,7 +854,7 @@ const A4PrintModal = ({ orders = [], events = [], initialEventId = '', onClose }
                   position: 'relative'
                 }}
               >
-                <TicketPass order={order} className="w-full" />
+                <TicketPass order={{ ...order, event: resolveOrderEvent(order, eventsMap) }} className="w-full" />
                 {includeCutLines && tIdx < pageOrders.length - 1 && (
                   <div style={{
                     width: '100%',

@@ -9,6 +9,7 @@ import {
 import { toast } from 'react-hot-toast';
 import api from '../../services/api';
 import TicketPass from '../ticket/TicketPass';
+import { extractPsdCanvasBlob, getTicketTemplateSource } from '../../utils/ticketTemplateResolver';
 
 const AdminEventEditor = ({ 
   formData, 
@@ -124,27 +125,14 @@ const AdminEventEditor = ({
       if (isPsd) {
         setPsdStatusText('Parsing PSD layers for instant preview...');
         try {
-          const { readPsd, initializeCanvas } = await import('ag-psd');
-          initializeCanvas((width, height) => {
-            const c = document.createElement('canvas');
-            c.width = width;
-            c.height = height;
-            return c;
-          });
-
           const buffer = await file.arrayBuffer();
-          const psd = readPsd(buffer, { skipLayerImageData: true });
-
-          if (psd && psd.canvas) {
-            // High-quality JPEG blob (usually 300KB-600KB vs 20MB raw PNG)
-            extractedBlob = await new Promise(res => psd.canvas.toBlob(res, 'image/jpeg', 0.92));
-            if (extractedBlob) {
-              const localUrl = URL.createObjectURL(extractedBlob);
-              // Instantly update ticket layout preview!
-              handleChange('ticketTemplateUrl', localUrl);
-              handleChange('psdFileName', file.name);
-              handleChange('psdFileSize', `${fileSizeMb} MB`);
-            }
+          extractedBlob = await extractPsdCanvasBlob(buffer);
+          if (extractedBlob) {
+            const localUrl = URL.createObjectURL(extractedBlob);
+            // Instantly update ticket layout preview!
+            handleChange('ticketTemplateUrl', localUrl);
+            handleChange('psdFileName', file.name);
+            handleChange('psdFileSize', `${fileSizeMb} MB`);
           }
         } catch (parseError) {
           console.warn('Instant PSD preview notice:', parseError);
@@ -190,11 +178,10 @@ const AdminEventEditor = ({
           if (tplRes.data?.url) {
             handleChange('ticketTemplateUrl', tplRes.data.url);
           }
-        } else if (!formData.ticketTemplateUrl) {
-          handleChange('ticketTemplateUrl', uploadedMasterUrl);
+          toast.success(`🎉 Attached PSD ticket layout: ${file.name}`);
+        } else {
+          toast.error('PSD uploaded, but no preview image could be extracted. Please save the PSD with "Maximize Compatibility" enabled or upload a PNG/JPG template image.');
         }
-
-        toast.success(`🎉 Attached PSD ticket layout: ${file.name}`);
       } else {
         handleChange('ticketTemplateUrl', uploadedMasterUrl);
         handleChange('psdFileName', file.name);
@@ -857,7 +844,7 @@ const AdminEventEditor = ({
               ) : (
                 <div className="w-full max-w-[560px] aspect-[1650/600] rounded-xl overflow-hidden border border-zinc-800 shadow-2xl relative bg-black flex items-center justify-center">
                   <img 
-                    src={formData.ticketTemplateUrl || '/images/ticket-psd-template-clean.png'} 
+                    src={getTicketTemplateSource(formData)} 
                     alt="Ticket Layout" 
                     className="w-full h-full object-cover"
                   />
@@ -879,17 +866,19 @@ const AdminEventEditor = ({
         <button 
           onClick={onCancel}
           type="button"
-          disabled={isUploading}
+          disabled={isUploading || isPsdProcessing}
           className="px-8 py-3 bg-white border border-zinc-300 text-zinc-700 font-bold rounded-xl hover:bg-zinc-50 transition-colors disabled:opacity-50"
         >
           Cancel
         </button>
         <button 
           onClick={handleSave}
-          disabled={isUploading}
+          disabled={isUploading || isPsdProcessing}
           className="px-8 py-3 bg-[#00b87c] text-white font-bold rounded-xl shadow-lg shadow-[#00b87c]/20 hover:bg-[#00a36d] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
         >
-          {isUploading ? (
+          {isPsdProcessing ? (
+            'Uploading Layout...'
+          ) : isUploading ? (
             'Saving...'
           ) : (
             <>

@@ -9,6 +9,8 @@
        local("Formula1 Display Bold"),
        url("/fonts/Formula1.woff2") format("woff2"),
        url("/fonts/Formula1.woff") format("woff"),
+       url("/fonts/Formula1.ttf") format("truetype"),
+       url("/fonts/Formula1.otf") format("opentype"),
        url("https://db.onlinewebfonts.com/t/06d0fb8eb5251a7dba7660fab5d2f0f9.woff2") format("woff2"),
        url("https://db.onlinewebfonts.com/t/06d0fb8eb5251a7dba7660fab5d2f0f9.woff") format("woff");
   font-weight: 100 900;
@@ -17,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-family: 'Formula1', 'Titillium Web', system-ui, sans-serif;
 }
 
 .font-manrope,

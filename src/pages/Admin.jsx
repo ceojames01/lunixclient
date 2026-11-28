@@ -70,11 +70,20 @@ const Admin = () => {
         leaderboard: '/admin/leaderboard'
       };
       const apiEndpoint = activeTab === 'settings' ? 'config' : activeTab;
-      const res = await api.get(endpoints[apiEndpoint], {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      const [res, eventsRes] = await Promise.all([
+        api.get(endpoints[apiEndpoint], {
+          headers: { Authorization: `Bearer ${token}` }
+        }),
+        (apiEndpoint === 'orders' || apiEndpoint === 'transactions') && (!data.event || data.event.length === 0)
+          ? api.get('/admin/event', { headers: { Authorization: `Bearer ${token}` } }).catch(() => null)
+          : Promise.resolve(null)
+      ]);
       const fetchedData = res.data.data;
-      setData(prev => ({ ...prev, [apiEndpoint]: fetchedData }));
+      setData(prev => ({
+        ...prev,
+        [apiEndpoint]: fetchedData,
+        ...(eventsRes?.data?.data ? { event: eventsRes.data.data } : {})
+      }));
       
       if (activeTab === 'settings') {
         setFormData(fetchedData || {});

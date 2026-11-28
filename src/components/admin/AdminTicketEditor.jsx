@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Search, Eye, Download, Trash2, Ticket, CreditCard, ChevronDown, X, User, Copy, MessageCircle, Calendar, Truck, CheckCircle, Printer, QrCode } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { toPng } from 'html-to-image';
@@ -6,6 +6,7 @@ import api from '../../services/api';
 import TicketPass from '../ticket/TicketPass';
 import A4PrintModal from './A4PrintModal';
 import { downloadStandaloneQRCode } from '../../utils/qrDownload';
+import { getTicketTemplateSource, resolveOrderEvent } from '../../utils/ticketTemplateResolver';
 
 const AdminTicketEditor = ({ activeTab, data, setData, token, events = [] }) => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -40,6 +41,19 @@ const AdminTicketEditor = ({ activeTab, data, setData, token, events = [] }) => 
       }).catch(console.error);
     }
   }, [events]);
+
+  const eventsMap = useMemo(() => {
+    const map = new Map();
+    (eventList || []).forEach((ev) => {
+      if (ev?._id) map.set(ev._id.toString(), ev);
+    });
+    return map;
+  }, [eventList]);
+
+  const enrichOrder = (order) => {
+    if (!order) return order;
+    return { ...order, event: resolveOrderEvent(order, eventsMap) };
+  };
 
   const handleBulkGenerate = async (e) => {
     if (e) e.preventDefault();
@@ -484,7 +498,7 @@ const AdminTicketEditor = ({ activeTab, data, setData, token, events = [] }) => 
                   {/* Rendered Ticket */}
                   <div className="w-full flex justify-center overflow-x-auto py-2">
                     <TicketPass 
-                      order={order} 
+                      order={enrichOrder(order)} 
                       id={`gallery-ticket-${order._id}`} 
                     />
                   </div>
@@ -523,7 +537,7 @@ const AdminTicketEditor = ({ activeTab, data, setData, token, events = [] }) => 
 
             <div className="w-full flex justify-center overflow-x-auto py-4">
               <TicketPass 
-                order={ticketModalOrder} 
+                order={enrichOrder(ticketModalOrder)} 
                 id={`modal-ticket-${ticketModalOrder._id}`} 
               />
             </div>
@@ -692,7 +706,7 @@ const AdminTicketEditor = ({ activeTab, data, setData, token, events = [] }) => 
 
                     <div className="w-full overflow-x-auto py-2 flex justify-center">
                       <TicketPass 
-                        order={selectedTransaction} 
+                        order={enrichOrder(selectedTransaction)} 
                         id={`admin-ticket-${selectedTransaction._id}`} 
                         className="scale-90 sm:scale-100 origin-top transform-gpu"
                       />
@@ -882,7 +896,7 @@ const AdminTicketEditor = ({ activeTab, data, setData, token, events = [] }) => 
 
                     <div className="w-full overflow-x-auto py-2 flex justify-center">
                       <TicketPass 
-                        order={selectedTransaction} 
+                        order={enrichOrder(selectedTransaction)} 
                         id={`admin-ticket-${selectedTransaction._id}`} 
                         className="scale-90 sm:scale-100 origin-top transform-gpu"
                       />
@@ -980,7 +994,7 @@ const AdminTicketEditor = ({ activeTab, data, setData, token, events = [] }) => 
 
                         <div className="w-16 aspect-[1650/600] rounded overflow-hidden border border-zinc-700 shrink-0 bg-black">
                           <img 
-                            src={ev.ticketTemplateUrl || ev.psdUrl || '/images/ticket-psd-template-clean.png'} 
+                            src={getTicketTemplateSource(ev)} 
                             alt="Layout Preview" 
                             className="w-full h-full object-cover" 
                           />
@@ -1122,7 +1136,7 @@ const AdminTicketEditor = ({ activeTab, data, setData, token, events = [] }) => 
       {/* A4 Multi-Ticket Print & Multi-Page PDF Modal */}
       {showA4Modal && (
         <A4PrintModal 
-          orders={data}
+          orders={(data || []).map(enrichOrder)}
           events={eventList}
           initialEventId={eventFilter !== 'all' ? eventFilter : ''}
           onClose={() => setShowA4Modal(false)} 

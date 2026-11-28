@@ -1,11 +1,42 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
+import {
+  DEFAULT_TICKET_TEMPLATE,
+  getTicketTemplateSource,
+  isPsdFileUrl,
+  rasterizePsdUrlToDataUrl,
+} from '../../utils/ticketTemplateResolver';
 
 const TicketPass = ({ order, ticketIndex = 0, id, className = '' }) => {
+  const event = order?.event || {};
+  const rawTemplateBg = getTicketTemplateSource(event, DEFAULT_TICKET_TEMPLATE);
+  const [resolvedTemplateBg, setResolvedTemplateBg] = useState(
+    isPsdFileUrl(rawTemplateBg) ? DEFAULT_TICKET_TEMPLATE : rawTemplateBg
+  );
+
+  useEffect(() => {
+    let active = true;
+    if (!rawTemplateBg) {
+      setResolvedTemplateBg(DEFAULT_TICKET_TEMPLATE);
+      return () => { active = false; };
+    }
+
+    if (isPsdFileUrl(rawTemplateBg)) {
+      rasterizePsdUrlToDataUrl(rawTemplateBg).then((dataUrl) => {
+        if (active) {
+          setResolvedTemplateBg(dataUrl || DEFAULT_TICKET_TEMPLATE);
+        }
+      });
+    } else {
+      setResolvedTemplateBg(rawTemplateBg);
+    }
+
+    return () => { active = false; };
+  }, [rawTemplateBg]);
+
   if (!order) return null;
 
-  // Extract order and event metadata
-  const event = order.event || {};
+  // Extract order metadata
   const ticketItem = order.tickets && order.tickets[ticketIndex] 
     ? order.tickets[ticketIndex] 
     : (order.tickets?.[0] || { name: 'REGULAR PASS', price: order.totalAmount || 400, quantity: 1 });
@@ -17,15 +48,12 @@ const TicketPass = ({ order, ticketIndex = 0, id, className = '' }) => {
   const passType = rawTier.includes('PASS') || rawTier.includes('TICKET') ? rawTier : `${rawTier} PASS`;
   const price = ticketItem.price || order.totalAmount || 400;
 
-  // Use event's custom PSD ticket layout if available, otherwise fallback to default clean template
-  const templateBg = event.ticketTemplateUrl || event.psdUrl || '/images/ticket-psd-template-clean.png';
-
   return (
     <div 
       id={id}
       className={`relative w-full max-w-[950px] aspect-[1650/600] select-none overflow-hidden rounded-xl shadow-2xl border border-zinc-800 bg-black text-white font-['Titillium_Web'] ${className}`}
       style={{
-        backgroundImage: `url("${templateBg}")`,
+        backgroundImage: `url("${resolvedTemplateBg}")`,
         backgroundSize: '100% 100%',
         backgroundRepeat: 'no-repeat'
       }}
